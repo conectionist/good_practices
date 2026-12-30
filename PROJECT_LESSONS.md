@@ -58,6 +58,8 @@ plan adds a linter, real tests and signing.
       agents](#working-with-ai-agents)).
 
 **Code checks, with the first source file**
+- [ ] The latest released versions of libraries and frameworks, with any exception and its reason
+      written down ([Dependencies](#dependencies)).
 - [ ] A formatter and a linter, each pinned to an exact version, run by CI, and seen to fail once.
 - [ ] Compiler or type-checker warnings that fail CI, at the strictest level of all your targets.
 - [ ] A check for each written rule that a script can test. Copy the scripts from the last project,
@@ -69,6 +71,8 @@ plan adds a linter, real tests and signing.
       engine.
 - [ ] Every test suite you have. One that only runs by hand protects nobody.
 - [ ] Exact versions for runner images and tools.
+- [ ] The latest released versions of GitHub Actions, with any exception and its reason written
+      down ([GitHub Actions](#github-actions)).
 - [ ] A time limit on every job, every download step and every test.
 - [ ] A failure when no test ran.
 - [ ] Free ports chosen by the system, not fixed ones.
@@ -79,7 +83,8 @@ plan adds a linter, real tests and signing.
 - [ ] The oldest version of each system it must run on, and a check that the built file needs
       nothing newer ([Linux](#linux), [Windows](#windows), [macOS](#macos)).
 - [ ] The licence texts inside the package, and the version number shown in the app.
-- [ ] A changelog, and a check that the tag matches the version in the code.
+- [ ] A changelog, releases published only when a version tag is pushed, and a check that the tag
+      matches the version in the code.
 - [ ] A decision on code signing for Windows and macOS.
 
 **Server, before its address is public**
@@ -1092,8 +1097,10 @@ of the scripts or settings of the game's projects either.
 **Do**
 - **Pin to a released version, and name it in the commit.** "Update to latest" tells a reviewer
   nothing. Three updates in the terminal client say only that. ([D#24], [T@7c6d85a])
-- **Update everything in a commit of its own before you start on a feature, and write down each
-  exception.** The website does it before each phase. Its one exception, TypeScript 6 in place of 7,
+- **Use the latest released versions of libraries and frameworks unless there is a good reason not
+  to, and write down each exception.** This matters most at the beginning of a project, before
+  features depend on older behaviour. Update everything in a commit of its own before you start on
+  a feature. The website does it before each phase. Its one exception, TypeScript 6 in place of 7,
   has its reason in the plan and what would end it. The plan for the shop's Android app keeps the
   Kotlin version of 2025 for its first phase. There is no easier time to update than before the
   first code. ([H#4], [H#9], [H#16], [M@3ca70a3])
@@ -1157,6 +1164,10 @@ of the scripts or settings of the game's projects either.
 - **Make every package format from the same files, and compare them.** ([D#68])
 - **When users cannot start the app, ship that fix first.** The version after the report changed a
   scoring rule; the first fix came eight days after the report. ([D#52], [D#56], [D#63])
+- **Publish GitHub releases when a version tag is pushed, not on every commit.** Otherwise a push to
+  the main branch can publish unfinished work or documentation-only commits, or overwrite the same
+  release again. In the shop's Android app every push to the main branch published until 25 December
+  2026, when it switched to publishing only on a version tag. ([M#2], [M@edde2ce], [M#3])
 - **Refuse a release whose tag is not the version in the code.** The terminal client's CI makes the
   tag itself, from that version. ([W#46], [W#88], [S#13], [T@9e78ddb], [H#3])
 - **Give the release its slow tests, and run it on the real machine, before you tag it.** The
@@ -1608,6 +1619,10 @@ For computer players, simulations and anything else that gives another result ea
   client pins its one to a commit, and Dependabot proposes the next one each month. The website uses
   tags on purpose, to get fixes without a pull request for each. *Precaution.* **Still happening (D,
   W, S, H, B, F, M).** ([T#27], [T#28], [H#3], [M@edde2ce])
+- **Use the latest released versions of GitHub Actions unless there is a good reason not to, and
+  write down each exception.** Keep pinned commits or tags up to date (for example with Dependabot,
+  as the terminal client does) instead of leaving old action versions in workflows. *Precaution.*
+  ([T#27], [T#28])
 - **Start each workflow with `permissions: contents: read`.** Give write access only to the job that publishes. In the shop
   backend every job may write packages, the one that runs the tests too. So may every job of the
   shop frontend. In the shop's Android app every job may change the repository, the one that tests a
